@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departments | Icon Hospital</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.card {
+    background-color: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 15px;
+    min-height: 145px;
+    padding: 15px 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+    background-color: #123c5a;
+    color: white;
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background-color: #f5f9fb;
+    border: 1px solid #e8eef2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+/* Tablet */
+@media(max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile */
+@media(max-width: 500px) {
+    body {
+        padding: 15px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+            <img src="D:\CSL TEC\hospital logo.jpeg" alt="Icon Hospital logo" >
+            <h1>ICON HOSPITAL</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="departments.html">Departments</a>
+            <a href="booking.html">Book Appointment</a>
+            <a href="media.html">Media Center</a>
+        </nav>
+</header>
+
+<main>
+<section id="services">
+    <h2>Our Departments</h2>
+    <div class="cards">
+        <a href="cardio.html"><div class="card"><div class="icon">🫀</div><h3>Cardiology</h3></div></a>
+        <a href="neuro.html"><div class="card"><div class="icon">🧠</div><h3>Neurology</h3></div></a>
+        <a href="gynec.html"><div class="card"><div class="icon">🤰</div><h3>Gynecology</h3></div></a>
+        <a href="ortho.html"><div class="card"><div class="icon">🦴</div><h3>Orthopedics</h3></div></a>
+    </div>
+</section>
+</main>
+
+<footer>
+
+    <div class="footer-container">
+
+        <!-- Hospital Information -->
+        <div class="footer-box">
+            
+            <h3><img src="D:\CSL TEC\hospital logo.jpeg"
+            width="150"
+            height="60" alt="Icon Hospital logo"> <br>✚ ICON HOSPITAL</h3>
+            <p>
+                Your Health, Our Priority.<br>
+                Providing quality healthcare and
+                compassionate medical services
+                for a healthier tomorrow.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="media.html">Media Center</a></li>
+            </ul>
+        </div>
+
+        <!-- Our Services -->
+        <div class="footer-box">
+            <h4>Departments</h4>
+            <ul>
+                <li><a href="cardio.html">Cardiology</a></li>
+                <li><a href="neuro.html">Neurology</a></li>
+                <li><a href="ortho.html">Orthopedics</a></li>
+                <li><a href="gynec.html">Gynecology</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="footer-box">
+            <h4>Contact Us</h4>
+            <p>
+                📍 Address: Your Hospital Address<br>
+                📞 Phone: <a href="tel:+919876543210">+91 9876543210</a><br>
+                ✉ Email: <a href="mailto:info@iconhospital.com">info@iconhospital.com</a><br>
+                🕒 Working Hours: 24/7
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 ICON Hospital. All Rights Reserved.
+        </p>
+
+        <p>
+            <a href="privacy.html">Privacy Policy</a> |
+            <a href="terms.html">Terms &amp; Conditions</a>
+        </p>
+    </div>
+
+</footer>
+   
+</body>
+</html>

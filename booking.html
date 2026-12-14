@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment | Icon Hospital</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+            <img src="D:\CSL TEC\hospital logo.jpeg" alt="Icon Hospital logo" >
+            <h1>ICON HOSPITAL</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="departments.html">Departments</a>
+            <a href="booking.html">Book Appointment</a>
+            <a href="media.html">Media Center</a>
+        </nav>
+</header>
+
+<main>
+<section class="booking" id="booking">
+        <h2>Book Your Appointment</h2>
+
+        <form id="bookingForm">
+
+            <label for="name">Patient Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter 10 digit mobile number"
+                   pattern="[0-9]{10}" required>
+
+            <label for="department">Select Department:</label>
+            <select id="department" name="department" required>
+                <option value="">Select Department</option>
+            </select>
+
+            <label for="doctor">Select Doctor:</label>
+            <select id="doctor" name="doctor" required>
+                <option value="">Select Doctor</option>
+            </select>
+
+            <label for="date">Appointment Date:</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Appointment Time:</label>
+            <input type="time" id="time" name="time" required>
+
+            <button type="submit" class="btn">
+                Confirm Appointment
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+    </section>
+</main>
+
+<footer>
+
+    <div class="footer-container">
+
+        <!-- Hospital Information -->
+        <div class="footer-box">
+            
+            <h3><img src="D:\CSL TEC\hospital logo.jpeg"
+            width="150"
+            height="60" alt="Icon Hospital logo"> <br>✚ ICON HOSPITAL</h3>
+            <p>
+                Your Health, Our Priority.<br>
+                Providing quality healthcare and
+                compassionate medical services
+                for a healthier tomorrow.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-box">
+            <h4>Quick Links</h4>
+            <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="booking.html">Book Appointment</a></li>
+            <li><a href="media.html">Media Center</a></li>
+            </ul>
+        </div>
+
+        <!-- Our Services -->
+        <div class="footer-box">
+            <h4>Departments</h4>
+            <ul>
+                <li><a href="cardio.html">Cardiology</a></li>
+                <li><a href="neuro.html">Neurology</a></li>
+                <li><a href="ortho.html">Orthopedics</a></li>
+                <li><a href="gynec.html">Gynecology</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Information -->
+        <div class="footer-box">
+            <h4>Contact Us</h4>
+            <p>
+                📍 Address: Your Hospital Address<br>
+                📞 Phone: <a href="tel:+919876543210">+91 9876543210</a><br>
+                ✉ Email: <a href="mailto:info@iconhospital.com">info@iconhospital.com</a><br>
+                🕒 Working Hours: 24/7
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+            © 2026 ICON Hospital. All Rights Reserved.
+        </p>
+
+        <p>
+            <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms &amp; Conditions</a>
+        </p>
+    </div>
+
+</footer>
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbw7JGzXlbsVR144HXoL5M9cSFbCQsfExPjSrZifbP7UBrcL6pixD7orCcklhXidpgxv/exec";
+
+const doctors = {
+    "Cardiology":  ["Dr. Donald Trump", "Dr. Kavita Deshmukh", "Dr. Anand Verma"],
+    "Neurology":   ["Dr. Arjun Sharma", "Dr. Priya Mehta", "Dr. Rahul Verma"],
+    "Gynecology":  ["Dr. Yash Solanke", "Dr. Siya Somalwar", "Dr. Purva Talewar"],
+    "Orthopedics": ["Dr. Rahul Sharma", "Dr. Kavita Deshmukh", "Dr. Anand Verma"]
+};
+
+const form = document.getElementById("bookingForm");
+const department = document.getElementById("department");
+const doctor = document.getElementById("doctor");
+
+// Fill the department dropdown
+Object.keys(doctors).forEach(name => department.add(new Option(name, name)));
+
+// Show only the selected department's doctors
+function updateDoctors() {
+    doctor.length = 1; // keep only "Select Doctor"
+    (doctors[department.value] || []).forEach(name => doctor.add(new Option(name, name)));
+}
+department.addEventListener("change", updateDoctors);
+updateDoctors();
+
+// No past dates; times must fall within OPD hours
+const date = document.getElementById("date");
+const time = document.getElementById("time");
+const now = new Date();
+date.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+function checkTime() {
+    const sunday = date.value && new Date(date.value + "T00:00").getDay() === 0;
+    time.min = sunday ? "11:00" : "09:00";
+    time.max = sunday ? "18:00" : "20:00";
+    const past = date.value && time.value && new Date(date.value + "T" + time.value) < new Date();
+    time.setCustomValidity(past ? "Please choose a future time." : "");
+}
+date.addEventListener("change", checkTime);
+time.addEventListener("input", checkTime);
+checkTime();
+
+// Send the booking
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const data = new URLSearchParams(new FormData(form));
+
+    try {
+        await fetch(scriptURL, { method: "POST", body: data, mode: "no-cors" });
+        alert("Your appointment request has been sent.");
+        form.reset();
+        updateDoctors(); // clear the doctor list
+    } catch (error) {
+        alert("Submission failed. Please try again.");
+        console.error(error);
+    }
+});
+</script>
+</body>
+</html>
